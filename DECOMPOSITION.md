@@ -30,8 +30,6 @@ I could combine value iteration and Q-learning into one "learning methods" step,
 
 ## 2. Inputs, outputs and data flow
 
-## 2. Inputs, outputs and data flow
-
 1. Shop model. Input: the shop parameters and rules. The supplied transition_model(params) returns P of shape (actions, states, states) and R of shape (states, actions). Illegal orders have zero rows in P.
 
 2. Common score. Inputs: the shop parameters, a TablePolicy whose probability table has shape (states, actions) and gamma. The supplied score_policy(params, policy, gamma) returns a single number which is the exact expected discounted return from the starting stock. The endless shop score requires gamma < 1.
@@ -53,7 +51,6 @@ I could combine value iteration and Q-learning into one "learning methods" step,
 * Data flow: the shop parameters are used to build P and R and to run the shop simulator. P, R and the legal action mask go to value iteration and its check. The parameters and simulator go to the sweep and Q-learning; their functions are checked prior to the runs. Each route produces a policy which is then scored by score_policy. The scores feed into the comparisons in Parts 3 and 4. The results of the comparisons go to results.json and underpin the written explanation.
 
 * Errors and unusable results. ShopParams will reject invalid shop settings with a ValueError. TablePolicy will reject a row if it is not a valid probability distribution or if it assigns probability to an illegal order. The value iteration driver will raise a ValueError if the backup returns the wrong shape or a non-finite value for a legal action and will raise a RuntimeError if the values don't converge by its sweep limit. If Q-learning picks an illegal order then InventoryEnv.step will raise a ValueError. The supplied checks will also raise an AssertionError if the backup, action chosen or update is not as expected.
-
 ## 3. Constraints, assumptions and the reason for the split
 
 (in progress)
